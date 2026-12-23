@@ -1,35 +1,29 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        
+
+        string ls = "";
+
         for( int i=0; i<s.size(); i++ ){
-            if( !isalnum(s[i]) ){
-                s.erase(i,1);
+            if( isalnum(s[i]) ){
+                ls += tolower(s[i]);
             }
         }
 
-        s.erase( remove( s.begin(), s.end(), ' '), s.end() );
-
-        for( auto& x : s ){
-            x = tolower(x);
-        }
-
         int i=0;
-        int j=s.size() - 1;
+        int j=ls.size()-1;
 
-        cout<<s;
 
-        while( i<j ){
-            if( s[i] != s[j] ){
-                
+        while( i<=j ){
+            if(ls[i] != ls[j]){
                 return false;
             }
             i++;
             j--;
         }
-
+        
 
         return true;
-
+        
     }
 };
